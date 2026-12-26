@@ -40,7 +40,7 @@ jobs:
       - name: Verifier la presence du fichier CSS
         run: test -f style.css
 
-            - name: Construire l'image Docker
+      - name: Construire l'image Docker
         env:
           IMAGE_NAME: ${{ secrets.DOCKER_IMAGE_NAME }}
         run: |
@@ -49,3 +49,12 @@ jobs:
             exit 1
           fi
           docker build -t "${IMAGE_NAME}:${GITHUB_SHA}" .
+
+      - name: Preparer le site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publier sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
