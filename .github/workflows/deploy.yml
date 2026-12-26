@@ -40,6 +40,11 @@ jobs:
       - name: Verifier la presence du fichier CSS
         run: test -f style.css
 
+      - name: Construire l'image Docker
+        env:
+          IMAGE_NAME: ${{ secrets.DOCKER_IMAGE_NAME }}
+        run: docker build -t "$IMAGE_NAME:${{ github.sha }}" .
+
       - name: Preparer le site
         uses: actions/upload-pages-artifact@v3
         with:
