@@ -28,6 +28,8 @@ jobs:
 
       - name: Verifier la presence de la page
         run: test -f index.html
+      - name: Verifier la presence du fichier CSS
+        run: test -f style.css
 
       - name: Preparer le site
         uses: actions/upload-pages-artifact@v3
